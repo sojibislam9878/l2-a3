@@ -48,7 +48,7 @@ CREATE TABLE Bookings (
     user_id INT NOT NULL REFERENCES users(user_id),
     match_id INT NOT NULL REFERENCES matches(match_id),
     seat_number VARCHAR(20),
-    payment_status VARCHAR(20) NOT NULL CHECK(payment_status IN ('Pending', 'Confirmed', 'Cancelled', 'Refunded')),
+    payment_status VARCHAR(20) CHECK(payment_status IN ('Pending', 'Confirmed', 'Cancelled', 'Refunded')),
     total_cost DECIMAL(16, 2) NOT NULL CHECK(total_cost >= 0)
     
     -- Write your constraint to make 'booking_id' the Primary Key
@@ -87,6 +87,40 @@ INSERT INTO Bookings (booking_id, user_id, match_id, seat_number, payment_status
 (503, 2, 101, 'A-13', 'Confirmed', 150.00),
 (504, 2, 101, NULL, NULL, 150.00),
 (505, 3, 102, 'C-20', 'Pending', 120.00);
+
+
+
+
+-- =========================================================================
+--                               Querys
+-- =========================================================================
+
+-- Query 1:
+SELECT match_id, fixture, ROUND(base_ticket_price) AS base_ticket_price FROM matches
+WHERE tournament_category = 'Champions League' AND match_status = 'Available';
+
+
+-- Query 2:
+SELECT user_id, full_name, email FROM users
+WHERE full_name ILIKE 'Tanvir%' OR full_name ILIKE '%Haque'
+
+
+-- Query 3
+SELECT booking_id, user_id, match_id, COALESCE(payment_status, 'Action Required') AS systematic_status FROM bookings
+WHERE payment_status IS NUll
+
+
+-- Query 4
+
+
+
+
+
+
+
+
+
+
 
 
 
