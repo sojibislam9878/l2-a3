@@ -102,23 +102,23 @@ WHERE tournament_category = 'Champions League' AND match_status = 'Available';
 
 -- Query 2:
 SELECT user_id, full_name, email FROM users
-WHERE full_name ILIKE 'Tanvir%' OR full_name ILIKE '%Haque'
+WHERE full_name ILIKE 'Tanvir%' OR full_name ILIKE '%Haque%';
 
 
 -- Query 3
 SELECT booking_id, user_id, match_id, COALESCE(payment_status, 'Action Required') AS systematic_status FROM bookings
-WHERE payment_status IS NUll
+WHERE payment_status IS NULL;
 
 
 -- Query 4
 SELECT b.booking_id, u.full_name, m.fixture, ROUND(b.total_cost) AS total_cost FROM bookings b
 JOIN users u ON b.user_id = u.user_id
-JOIN matches m ON b.match_id = m.match_id
+JOIN matches m ON b.match_id = m.match_id;
 
 
 -- Query 5
 SELECT u.user_id, u.full_name, b.booking_id FROM users u
-LEFT JOIN bookings b ON u.user_id = b.user_id
+LEFT JOIN bookings b ON u.user_id = b.user_id;
 
 
 -- Query 6
@@ -131,6 +131,8 @@ WHERE total_cost > (
 -- Query 7
 SELECT match_id, fixture, ROUND(base_ticket_price) AS base_ticket_price FROM matches 
 ORDER BY base_ticket_price DESC LIMIT 2 OFFSET 1;
+
+
 
 
 
