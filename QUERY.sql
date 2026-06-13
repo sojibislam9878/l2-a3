@@ -111,7 +111,7 @@ WHERE payment_status IS NUll
 
 
 -- Query 4
-SELECT b.booking_id, u.full_name, m.fixture, ROUND(b.total_cost) as total_cost FROM bookings b
+SELECT b.booking_id, u.full_name, m.fixture, ROUND(b.total_cost) AS total_cost FROM bookings b
 JOIN users u ON b.user_id = u.user_id
 JOIN matches m ON b.match_id = m.match_id
 
@@ -121,7 +121,16 @@ SELECT u.user_id, u.full_name, b.booking_id FROM users u
 LEFT JOIN bookings b ON u.user_id = b.user_id
 
 
+-- Query 6
+SELECT booking_id, match_id, ROUND(total_cost) AS total_cost FROM bookings
+WHERE total_cost > (
+  SELECT AVG(total_cost) FROM bookings
+);
 
+
+-- Query 7
+SELECT match_id, fixture, ROUND(base_ticket_price) AS base_ticket_price FROM matches 
+ORDER BY base_ticket_price DESC LIMIT 2 OFFSET 1;
 
 
 
